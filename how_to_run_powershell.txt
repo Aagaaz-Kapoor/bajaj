@@ -1,0 +1,9 @@
+$body = @{
+    symbol = "RELIANCE"
+    orderType = "BUY"
+    orderStyle = "MARKET"
+    quantity = 10
+} | ConvertTo-Json
+
+$response = Invoke-RestMethod -Uri "http://localhost:5000/api/v1/orders" -Method Post -Body $body -ContentType "application/json"
+$response | ConvertTo-Json
